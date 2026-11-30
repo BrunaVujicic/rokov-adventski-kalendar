@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>1. prosinca – Gdje je sve počelo?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Pahuljice -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">1. prosinca ❄️</p>
+
+            <h1>Gdje je sve počelo?</h1>
+
+            <p>
+                Ho, ho, ho! 🎅
+            </p>
+
+            <p>
+                Dobro došao u svoju božićnu pustolovinu!
+                Pred tobom su 24 dana, 24 zagonetke
+                i 24 mala iznenađenja.
+            </p>
+
+            <p>
+                Za početak se vraćamo tamo gdje je
+                jedna posebna priča postala "naša"...
+            </p>
+
+            <div class="riddle">
+
+                <p>Bilo je hladno, a nama sve toplije.</p>
+
+                <p>
+                    Padali na stazi nismo,
+                    ali zato jedno na drugo jesmo.
+                </p>
+
+                <p>
+                    Od svih mogućih puteva,
+                    baš su se naši tamo spojili.
+                </p>
+
+                <p>
+                    I danas se ondje rado vraćamo,
+                    ne samo zbog snijega.
+                </p>
+
+            </div>
+
+            <h2>Gdje smo se to zbližili? ❤️</h2>
+
+            <form id="answer-form">
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor
+                </button>
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- Ovaj dio je skriven do točnog odgovora -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>Bravo, skijašu! 🎁</h2>
+
+                <p>
+                    Prvu prepreku uspješno si svladao!
+                    Ali do poklona te dijeli još jedan spust.
+                </p>
+
+                <p>
+                    Kad nas zima ponovno pozove u planine, 
+                    trebat će ti nešto što čuva toplinu od prvog do posljednjeg spusta.
+                </p>
+
+                <p>
+                    Potraži ondje gdje se spremaš za naše nove snježne avanture. ❄️
+                </p>
+
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            if (
+                tekst.includes("skijanj") ||
+                tekst.includes("skijalist")
+            ) {
+                poruka.textContent = "Točan odgovor! ❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+                poruka.textContent =
+                    "Hmm, nije to! Prisjeti se naših zimskih avantura. ❄️";
+                poruka.style.color = "#ffd1d1";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
