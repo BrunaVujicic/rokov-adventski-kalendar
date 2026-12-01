@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>2. prosinca – Povratak zaboravljenog specijaliteta</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Pahuljice -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">2. prosinca ❄️</p>
+
+            <h1>Povratak zaboravljenog specijaliteta</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>Dobro jutro, Roko! ❤️</p>
+            
+            <p>Dobro došao u drugi dan Brunine božićne igre!</p>
+
+            <p>
+                Danas te čeka jedan poseban zadatak. Iako je vani hladno, a tebe čeka još jedan 
+                radni dan, tvoja osobna Djedica Mrazica pobrinula se da ga započneš na malo topliji način.
+            </p>
+
+            <p>
+                Ali prije nego što otkriješ svoje iznenađenje, morat ćeš malo zaviriti u prošlost...
+            </p>
+
+            <!-- ZAGONETKA -->
+            <div class="riddle">
+
+                <p>
+                    Kad si mi prvi put u goste došao,<br>
+                    jedan te neobičan specijalitet dočekao.
+                </p>
+
+                <p>
+                    Bez pravog alata, al' s puno žara,<br>
+                    nastala je čarolija uz pomoć tanjura i tava.
+                </p>
+
+                <p>
+                    Na izgled baš nisu bili za pet,<br>
+                    al' sočnosti je bilo za cijeli svijet!
+                </p>
+
+                <p>
+                    Kasnije je stigao pomoćnik pravi,<br>
+                    pa je stari recept polako pao u zaborav mali.
+                </p>
+
+                <p>
+                    Dugo ih nismo pripremali tako,<br>
+                    a danas te opet čekaju, baš jednako!
+                </p>
+
+            </div>
+
+            <h2>
+                Što te čeka za doručak? ❤️
+            </h2>
+
+            <!-- POLJE ZA ODGOVOR -->
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 Čestitam!</h2>
+
+                <p>
+                    Tvoj odgovor je TOČAN!
+                </p>
+
+                <p>
+                    Brunina božićna kuhinja s ponosom
+                    objavljuje povratak jednog od svojih
+                    najstarijih specijaliteta! 👩‍🍳
+                </p>
+
+                
+
+                <p>
+                    Originalni Brunini topli sendviči,
+                    pripremljeni baš kao nekad –
+                    uz pomoć tave i tanjura!
+                </p>
+
+                <p>
+                    📍 Mjesto preuzimanja:<br>
+                    Mjesto gdje si ih prvi put probao.
+                </p>
+
+                <p>
+                    ⏰ Vrijeme preuzimanja:<br>
+                    Prije odlaska na posao.
+                </p>
+
+                <p>
+                    Napomena: Dostava nije dostupna. 
+                    Osobni dolazak i barem jedna pusa su obavezni! 😘
+                </p>
+
+                <p class="love-note">
+                    Nadam se da će ti ovaj mali
+                    povratak u prošlost uljepšati jutro.
+
+                    Volim te! ❤️
+                </p>
+
+            </div>
+
+            <!-- POVRATAK -->
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- PROVJERA ODGOVORA -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            if (
+                tekst.includes("sendvic") ||
+                tekst.includes("tost")
+            ) {
+
+                poruka.textContent = "Točan odgovor! ❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+
+                poruka.textContent =
+                    "Hmm, nije to! Prisjeti se prvog dolaska kod mene. ❤️";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
