@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>3. prosinca – Slatki početak</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .trag {
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 15px;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .trag h3 {
+            color: #fff3cf;
+        }
+
+        .trag button {
+            background: #d3b47a;
+            color: #1b3045;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .trag button:hover {
+            background: #f0d7a6;
+        }
+
+        .trag-tekst[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">3. prosinca ❄️</p>
+
+            <h1>Operacija: Slatki početak</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p><strong>Dragi agente Roko,</strong></p>
+
+            <p>
+                Brunin božićni ured danas otvara
+                jedan vrlo važan slučaj!
+            </p>
+
+            <p>
+                Tvoja misija je otkriti jedan mali
+                znak pažnje koji je u našoj priči
+                zauzeo posebno mjesto.
+            </p>
+
+            <p>
+                Pred tobom su tri tajna traga.
+                Otkrivaj ih redom i pokušaj
+                riješiti slučaj!
+            </p>
+
+            <!-- PRVI TRAG -->
+            <div class="trag">
+                <h3>🕵️ Trag broj 1</h3>
+
+                <p>
+                    Nisam bio ni prvi poljubac
+                    ni prvi spoj, ali bio sam
+                    jedan od prvih slatkih
+                    znakova pažnje.
+                </p>
+            </div>
+
+            <!-- DRUGI TRAG -->
+            <div class="trag">
+                <h3>🔐 Trag broj 2</h3>
+
+                <button type="button"
+                        id="gumb2"
+                        onclick="otkrijTrag(2)">
+                    Otkrij drugi trag
+                </button>
+
+                <p id="trag2" class="trag-tekst" hidden>
+                    Nakon lude noći, kad nam jutro baš i nije bilo najbolji prijatelj, 
+                    stiglo je neočekivano iznenađenje.
+                </p>
+            </div>
+
+            <!-- TREĆI TRAG -->
+            <div class="trag">
+                <h3>🔐 Trag broj 3</h3>
+
+                <button type="button"
+                        id="gumb3"
+                        onclick="otkrijTrag(3)"
+                        disabled>
+                    Otkrij treći trag
+                </button>
+
+                <p id="trag3" class="trag-tekst" hidden>
+                    Uz oprano suđe, dva lijepa momka, za moje cure i mene došao je on. ❤️
+                </p>
+            </div>
+
+            <h2>Koji slatkiš tražimo? 🍫</h2>
+
+            <!-- ODGOVOR -->
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 Slučaj uspješno riješen!</h2>
+
+
+
+                <p>
+                    Tvoje iznenađenje čeka
+                    na mjestu gdje je uvijek
+                    hladno, čak i kad je
+                    vani ljeto. 🧊
+                </p>
+
+                <video controls playsinline class="moj-video">
+                    <source src="videos/uspomena.mp4" type="video/mp4">
+                    
+                </video>
+
+
+            
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        // OTKRIVANJE TRAGOVA
+        function otkrijTrag(broj) {
+
+            document.getElementById("trag" + broj)
+                .hidden = false;
+
+            document.getElementById("gumb" + broj)
+                .style.display = "none";
+
+            // Nakon drugog traga omogućujemo treći
+            if (broj === 2) {
+                document.getElementById("gumb3")
+                    .disabled = false;
+            }
+        }
+
+        // PROVJERA ODGOVORA
+        const forma =
+            document.getElementById("answer-form");
+
+        const odgovor =
+            document.getElementById("odgovor");
+
+        const poruka =
+            document.getElementById("poruka");
+
+        const nagrada =
+            document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "kinderpingui" ||
+                tekst === "pingui" ||
+                tekst === "kinderpingvi" ||
+                tekst === "pingvi"
+            ) {
+
+                poruka.textContent =
+                    "Točan odgovor! ❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+
+                poruka.textContent =
+                    "Hmm, nije to! Istraži još koji trag. 🕵️";
+
+                poruka.style.color = "#ffd1d1";
+            }
+        });
+    </script>
+
+</body>
+</html>
