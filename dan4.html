@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>4. prosinca – Jedna mala navika</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">4. prosinca ❄️</p>
+
+            <h1>Jedna mala navika</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>
+                Dobro došao u četvrti dan
+                Brunine božićne igre! ❤️
+            </p>
+
+            <p>
+                Danas se prisjećamo jedne male stvari
+                koju si mi otkrio na samom početku
+                našeg upoznavanja.
+            </p>
+
+            
+
+            <!-- ZAGONETKA -->
+            <div class="riddle">
+
+                <p>
+                    Na skijanju si ih uvijek imao,
+                    a meni ih često davao.
+                </p>
+
+                <p>
+                    Prije tebe Orbit je bio moj izbor,
+                    al' ti si mi otkrio nešto puno bolje.
+                </p>
+
+                <p>
+                    Od tada ih stalno kupujem i ja,
+                    a svaki me put podsjete na naša prva upoznavanja.
+                </p>
+
+                
+            </div>
+
+            <h2>Koje si mi to žvake otkrio?</h2>
+
+            <!-- POLJE ZA ODGOVOR -->
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 Bravo, ljubavi!</h2>
+
+                <p>
+                    Odgovor je točan!
+                    
+                </p>
+
+                            
+                <p>
+                    Danas ti vraćam jednu od prvih
+                    stvari koje si ti meni otkrio!
+                </p>
+
+                <p>
+                    A tvoj mali poklončić čeka te
+                    ondje gdje obično ostavljaš
+                    stvari koje nosiš sa sobom. 🎁
+                </p>
+
+                <p class="love-note">
+                    Neke uspomene mirišu na snijeg,
+                    neke na zimu, a neke imaju
+                    okus Airwavesa. ❤️
+
+                    Volim te!
+                </p>
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- PROVJERA ODGOVORA -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                
+                tekst.includes("airwavesextreme")
+            ) {
+
+                poruka.textContent = "Točan odgovor! ❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+
+                poruka.textContent =
+                    "Hmm, nije to! Prisjeti se što si uvijek imao na skijanju. 🎿";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
