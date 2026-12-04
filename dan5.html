@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>5. prosinca – Operacija Revanš</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">5. prosinca ❄️</p>
+
+            <h1>Operacija: Revanš</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>
+                Dragi Roko,
+            </p>
+
+            <p>
+                Brunin božićni ured zaprimio je zahtjev
+                za ponovno otvaranje jednog vrlo
+                važnog slučaja.
+            </p>
+
+            <p>
+                Naime, jedan gospodin dožovio je strašan poraz od vlastite cure u nečemu što mu inače stvarno ide.             
+                🤭
+            </p>
+
+            <!-- ZAGONETKA -->
+            <div class="riddle">
+
+                <p>
+                    Četiri kotača, a cesta nije prava,<br>
+                    tu se jednom vodila naša mala borba.
+                </p>
+
+                <p>
+                    Ti si jurio, ja sam bila brža,<br>
+                    a pobjeda je završila u mojim rukama.
+                </p>
+
+                <p>
+                    Sad ti stiže prilika nova,<br>
+                    da pokušaš promijeniti rezultat iznova!
+                </p>
+
+            </div>
+
+            <h2>Gdje sam te to pobijedila? 🏎️</h2>
+
+            <!-- ODGOVOR -->
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🏆 SLUŽBENA DOZVOLA ZA REVANŠ</h2>
+
+                
+
+                <p>
+                    Nakon detaljne analize posljednjeg
+                    karting okršaja, komisija je
+                    jednoglasno zaključila:
+                </p>
+
+                <h2>BRUNA 1 : 0 ROKO 🏆</h2>
+
+                <p>
+                    Budući da sam iznimno velikodušna
+                    pobjednica, odlučila sam ti
+                    pokloniti još jednu priliku
+                    da me pokušaš pobijediti. 
+                </p>
+
+                <h2>🎟️ Osvojio si:</h2>
+
+                <p>
+                    Jedan zajednički odlazak
+                    na karting u Osijeku!
+                </p>
+
+                <p>
+                    Jedna utrka.
+                    Jedna prilika.
+                    Jedan revanš.
+                </p>
+
+                <p>
+                    Pronađi svoj kupon za revanš ondje u čemu stalno voziš svoju protivnicu.
+                </p>
+
+               
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "karting" ||
+                tekst === "nakartingu" ||
+                tekst === "gokart"
+            ) {
+
+                poruka.textContent = "Točan odgovor! 🏁❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+
+                poruka.textContent =
+                    "Hmm, nije to! Prisjeti se gdje sam bila brža od tebe. 🤭";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
