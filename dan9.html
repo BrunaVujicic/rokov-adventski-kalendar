@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>9. prosinca – Koliko me poznaješ?</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">9. prosinca ❄️</p>
+
+            <h1>Koliko me poznaješ? ❤️</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Deveti dan donosi mali test
+                koliko dobro poznaješ svoju curu. 🤭
+            </p>
+
+            
+
+            <div class="riddle">
+
+                <h2>🍿 Današnje pitanje</h2>
+
+                <p>
+                    Koja je moja najdraža grickalica? ❤️
+                </p>
+
+            </div>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 Bravo, ljubavi!</h2>
+
+              
+
+                <p>
+                    Izgleda da ipak znaš
+                    čime me najlakše razveseliti, mogao bi malo češće. 🤭
+                </p>
+
+                <p>
+                    A budući da si uspješno
+                    položio današnji test,
+                    zaslužio si i mali poklončić! 🎁
+                </p>
+
+
+                <p>
+                    Samo ipak malo strpljenja, deda Mrazica idalje je u dostavi paketa.
+                </p>
+
+                
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (tekst === "pringles") {
+
+                poruka.textContent = "Točnooo! ❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Zar stvarno ne znaš? 😂 Pokušaj ponovno!";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
