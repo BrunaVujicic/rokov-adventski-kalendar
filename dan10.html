@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>10. prosinca – Legendarna američka noć</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">10. prosinca ❄️</p>
+
+            <h1>Legendarna američka noć </h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Danas se vraćamo u Ameriku,
+                na jednu večer koju ću više ja, a manje ti pamtiti. 😂
+            </p>
+
+            <p>
+                Iskreno, u tom trenutku meni
+                baš i nije bilo smiješno,
+                ali srećom, sve je dobro završilo.
+            </p>
+
+
+
+            <h2>🔎 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    U Americi je sve počelo
+                    kao sasvim obična noć,
+                    ali ubrzo je nekome
+                    zatrebala moja pomoć.
+                </p>
+
+                <p>
+                    U baru si uživao,
+                    nekoliko njih popio,
+                    a onda si se s WC-om
+                    malo previše sprijateljio. 😂
+                </p>
+
+                <p>
+                    Nije bolest, a ime joj svi znaju,
+                    zbog nje te prijatelji i danas zezaju.
+                </p>
+
+
+            </div>
+
+            <h2>🍺 Koje je to piće bilo?</h2>
+
+            <!-- POLJE ZA ODGOVOR -->
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA PORUKA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 TOČNOOO!</h2>
+
+                
+                
+
+                <p>
+                    Danas te čeka mali podsjetnik
+                    na tu nezaboravnu američku noć!
+                </p>
+
+                <p>
+                    Pronađi ga tamo gdje smo proveli ostatak te lude! 😂❤️
+                </p>
+
+                <p class="love-note">
+                    Volim te, moj američki avanturistu!
+                    ❤️
+                </p>
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "corona" ||
+                tekst === "coronaextra" ||
+                tekst === "coronapivo"
+            ) {
+                poruka.textContent = "Pogodio si! 🍋❤️";
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+            } else {
+                poruka.textContent =
+                    "Nijeee! Prisjeti se našeg nezaboravnog izlaska u Americi. 😂";
+
+                poruka.style.color = "#ffd1d1";
+            }
+        });
+    </script>
+
+</body>
+</html>
