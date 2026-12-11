@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>12. prosinca – Za sve kilometre koji nas čekaju</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .poklon-gumb {
+            display: block;
+            margin: 25px auto;
+            padding: 14px 25px;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            background: #a92335;
+            color: white;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .poklon-gumb:hover {
+            background: #c93749;
+            transform: scale(1.05);
+        }
+
+        .poklon-gumb:active {
+            transform: scale(0.98);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">12. prosinca ❄️</p>
+
+            <h1>Za sve kilometre koji nas čekaju ❤️</h1>
+
+            <p>Ho, ho, ho! 🎅🧳</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Ako postoji nešto na što nikada
+                nećemo žaliti potrošeni novac,
+                onda su to naša zajednička putovanja.
+            </p>
+
+            <p>
+                Novi gradovi, nepoznate ulice,
+                duga putovanja, smiješne situacije
+                i uspomene koje nam ostaju zauvijek.
+            </p>
+
+            <p>
+                Nije mi važno putujemo li
+                na drugi kraj svijeta ili
+                samo nekoliko sati od kuće.
+            </p>
+
+            <p>
+                Najdraži dio svakog putovanja
+                uvijek mi je isti – ti. ❤️
+            </p>
+
+            <p>
+                A budući da smo upravo sada
+                na putu prema još jednoj
+                zajedničkoj avanturi,
+                odlučila sam ti pokloniti
+                nešto što će te pratiti
+                na svim našim budućim putovanjima.
+            </p>
+
+            <h2>🎁 Spreman za današnje iznenađenje?</h2>
+
+            <button
+                type="button"
+                class="poklon-gumb"
+                id="otvori-gumb"
+                onclick="otvoriPoklon()"
+            >
+                Otvori svoje iznenađenje 🎁
+            </button>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>✈️ Tvoj novi suputnik!</h2>
+
+                <p>
+                    Za sve one sate provedene
+                    u autobusima, avionima
+                    i na putu prema novim uspomenama...
+                </p>
+
+                <p>
+                    A da poklon bude još posebniji,
+                    spojila sam dvije tvoje velike ljubavi:
+                </p>
+
+                <h2>⚽ BARCELONU I PUTOVANJA! ❤️</h2>
+
+                <p>
+                    Danas dobivaš svoj novi
+                    putni jastuk s obilježjima
+                    tvoje omiljene Barcelone!
+                </p>
+
+                <p>
+                    Da ti svako buduće putovanje
+                    bude malo udobnije,
+                    a ja ću se pobrinuti
+                    da ih zajedno bude još jako puno.
+                </p>
+
+                <h2>🎒 GDJE JE POKLON?</h2>
+
+                <p>
+                    Nema traženja po kući,
+                    nema dodatnih zagonetki!
+                </p>
+
+                <p>
+                    Tvoja osobna turistička agencija
+                    već ga je spakirala
+                    i ponijela sa sobom. 
+                </p>
+
+                
+
+                <p class="love-note">
+                    Za sve naše prošle avanture,
+                    za ovu na koju upravo idemo
+                    i za sve one koje nas tek čekaju.
+
+                    Volim te i jedva čekam
+                    vidjeti svijet s tobom! ❤️🌍
+                </p>
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        function otvoriPoklon() {
+            const nagrada = document.getElementById("nagrada");
+            const gumb = document.getElementById("otvori-gumb");
+
+            nagrada.hidden = false;
+            gumb.hidden = true;
+
+            nagrada.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    </script>
+
+</body>
+</html>
