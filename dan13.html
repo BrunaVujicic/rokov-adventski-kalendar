@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>13. prosinca – Božićno čudo u šalici</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .kupon {
+            margin: 25px 0;
+            padding: 22px;
+            border: 2px dashed #d4af37;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .kupon h2 {
+            color: #f5d77b;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">13. prosinca ❄️</p>
+
+            <h1>Božićno čudo u šalici ☕</h1>
+
+            <p>Ho, ho, ho! 🎅❤️</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Postoji jedna stvar zbog koje se
+                već jako dugo žališ.
+            </p>
+
+            <p>
+                Naime, tvoja cura nikako da
+                shvati užitak jednog malog
+                svakodnevnog rituala. 😂
+            </p>
+
+            <p>
+                A ti bi samo htio imati nekoga
+                s kim ćeš ga podijeliti.
+            </p>
+
+            <p>
+                Pa budući da je Božić vrijeme čuda,
+                možda je danas napokon
+                došao tvoj dan! 🤭
+            </p>
+
+            <h2>❄️ Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Ti je voliš, ja baš i ne,<br>
+                    a zbog toga često žališ se.
+                </p>
+
+                <p>
+                    Kažeš da društva nikada nema,<br>
+                    dok se tvoja omiljena šalica sprema.
+                </p>
+
+                <p>
+                    Na snijegu je još slađa stvar,<br>
+                    kad je dijelimo uz smijeh i žamor.
+                </p>
+
+                <p>
+                    Danas se možda dogodi čudo,<br>
+                    i ja ću s tobom učiniti nešto ludo! ❤️
+                </p>
+
+            </div>
+
+            <h2>☕ Što ti danas poklanjam?</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENI KUPON -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 BOŽIĆNO ČUDO SE DOGODILO!</h2>
+
+               
+
+                <p>
+                    Znam da se često žališ kako
+                    nemaš s kim popiti kavu,
+                    jer ja tvoju veliku ljubav
+                    prema njoj baš i ne dijelim.
+                </p>
+
+                <p>
+                    Ali znaš što?
+                    Možda ne volim kavu,
+                    ali jako volim tebe. 
+                </p>
+
+                <p>
+                    I zato sam odlučila
+                    napraviti jednu malu iznimku.
+                </p>
+
+                <div class="kupon">
+
+                    <h2>SLUŽBENI KUPON</h2>
+
+                    <h3>☕ KAVA S BRUNOM ☕</h3>
+
+                    <p>
+                        Ovaj kupon vrijedi za
+                        zajedničku kavu
+                        na našem skijanju! 
+                    </p>
+
+                    <p>
+                        <strong>Društvo:</strong><br>
+                        Tvoja cura i naša ekipa 
+                    </p>
+
+                    <p>
+                        <strong>Lokacija:</strong><br>
+                        Negdje među snježnim
+                        planinama 
+                    </p>
+
+                    
+
+                    <h2>🎁 Gdje se skriva današnji poklon?</h2>
+
+                    <p>
+                        Tamo gdje se tanjuri uredno slažu,<br>
+                        tvoje malo iznenađenje danas čuvaju. 🤭
+                    </p>
+
+                    <p>
+                        Zaviriti moraš među njih,<br>
+                        jer ondje te čeka poklončić skriven i tih! ☕❤️
+                    </p>
+
+
+                </div>
+
+                <p>
+                    Jer na kraju nije ni važno
+                    što je u šalici,
+                    nego s kim je dijeliš.
+                </p>
+
+                <p class="love-note">
+                    Za još puno naših malih rituala,
+                    velikih putovanja i trenutaka
+                    koje ćemo pamtiti. ❤️
+                </p>
+
+               
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+             
+        </div>
+    </main>
+
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "kava" ||
+                tekst === "kavu" ||
+                tekst === "kavasbrunom" ||
+                tekst === "kavastobom"
+            ) {
+
+                poruka.textContent =
+                    "Točnooo! Božićna čuda postoje! ☕❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Razmisli na što se stalno žališ da nemaš društvo. 😂";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
