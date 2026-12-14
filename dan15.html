@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>15. prosinca – Vrijeme je za nešto novo</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .posebni-kupon {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .posebni-kupon h2 {
+            color: #f5d77b;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">15. prosinca ❄️</p>
+
+            <h1>Vrijeme je za nešto novo 🔞</h1>
+
+            <p>Ho, ho, ho! 🎅❤️</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Izgleda da je Brunina božićna
+                komisija ove godine odlučila
+                malo pomaknuti granice. 🤭
+            </p>
+
+            <p>
+                Današnji poklon nije nešto
+                što ćemo staviti na policu
+                ili ponijeti na sljedeće putovanje.
+            </p>
+
+            <p>
+                To je nešto o čemu već
+                neko vrijeme pričamo,
+                ali nikako da se odlučimo
+                napokon isprobati.
+            </p>
+
+            <p>
+                Pa sam odlučila da je
+                vrijeme da prestanemo
+                samo pričati o tome! 😏
+            </p>
+
+            <h2>🔐 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Nisam igračka, a mogu
+                    donijeti novu zabavu.
+                </p>
+
+                <p>
+                    Nisam poklon koji se
+                    dugo čuva za uspomenu,
+                    već nešto što se koristi
+                    u pravom trenutku.
+                </p>
+
+                <p>
+                    Ne trebam puno riječi,
+                    ali mogu pomoći da
+                    sve ide malo glađe. 🤭
+                </p>
+
+                <p>
+                    Već smo me spominjali,
+                    a sada je napokon
+                    došlo vrijeme za mene.
+                </p>
+
+            </div>
+
+            <h2> Što nam to danas stiže?</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI!</h2>
+
+                
+    
+
+                <p>
+                    Već dugo pričamo kako
+                    bismo ga mogli isprobati,
+                    ali uvijek je ostalo
+                    samo na priči.
+                </p>
+
+                <p>
+                    E pa odlučila sam
+                    da ovaj Božić bude
+                    prilika za nešto novo. 🤭
+                </p>
+
+                <p>Pronađi me u malom smeđem hihi</p>
+
+                <p class="love-note">
+                    Najljepše mi je što
+                    s tobom mogu isprobavati
+                    nove stvari i biti
+                    potpuno svoja.
+
+                    Volim te! ❤️
+                </p>
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "lubrikant" ||
+                tekst === "lubricant" ||
+                tekst === "lube"
+            ) {
+
+                poruka.textContent =
+                    "Točnooo! Vrijeme je za nešto novo! 😏❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Razmisli o čemu već dugo pričamo da bismo mogli isprobati. 🤭";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
