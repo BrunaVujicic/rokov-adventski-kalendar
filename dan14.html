@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>14. prosinca – Poklon iz snova</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .vip-kupon {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .vip-kupon h2 {
+            color: #f5d77b;
+        }
+
+        .vip-kupon p {
+            margin: 15px 0;
+        }
+
+        .pecat {
+            display: inline-block;
+            margin: 15px auto;
+            padding: 10px 18px;
+            border: 3px solid #f5d77b;
+            border-radius: 8px;
+            color: #f5d77b;
+            font-weight: bold;
+            transform: rotate(-5deg);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+
+        <div class="day-card">
+
+            <p class="day-label">14. prosinca ❄️</p>
+
+            <h1>Poklon iz snova 🎁</h1>
+
+            <p>Ho, ho, ho! 🎅❤️</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Do sada si u ovom kalendaru
+                dobio razne poklone,
+                uspomene i iznenađenja.
+            </p>
+
+            <p>
+                Ali danas...
+                Brunina božićna komisija
+                odlučila je nadmašiti samu sebe. 
+            </p>
+
+            <p>
+                Postoji jedna stvar koju
+                obožavaš možda čak i više
+                od skijanja, Barcelone
+                i svega ostalog zajedno. 
+            </p>
+
+            
+
+            <h2>🔐 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Ne možeš me kupiti u trgovini,<br>
+                    niti zamotati u ukrasni papir.
+                </p>
+
+                <p>
+                    Ne trebaju nam skije ni štapovi,<br>
+                    ali danas me prate snježni vrhovi.
+                </p>
+
+                <p>
+                    Tvoja najdraža cura
+                    važan je dio plana,<br>
+                    a znam da bi ti ova želja
+                    bila draga svakoga dana. 😏
+                </p>
+
+                <p>
+                    Ponekad me spominješ
+                    s osmijehom na licu,<br>
+                    a danas te čeka
+                    iznenađenje uz žičaru. 🎿
+                </p>
+
+                <p>
+                    Što je to što toliko obožavaš,<br>
+                    a danas se nadaš da osvajaš? ❤️
+                    
+                </p>
+
+            </div>
+
+            <h2>🔞 Pogodi što si osvojio! Hint: probaj na engleskom</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši svoj odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENI KUPON -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI, LJUBAVI!</h2>
+
+                
+
+                <p>
+                    Nakon detaljne analize
+                    tvojih najvećih životnih želja,
+                    Brunina božićna komisija
+                    donijela je odluku...
+                </p>
+
+                <div class="vip-kupon">
+
+                    <h2>🎟️ VIP KUPON 🔞</h2>
+
+                    <div class="pecat">
+                        ODOBRENO ZA ROKA ❤️
+                    </div>
+
+                    <h3>POSEBNA SKIJAŠKA ŽELJA 🎿</h3>
+
+                    <p>
+                        Ovaj kupon donosi ti
+                        priliku za ono što
+                        obožavaš najviše na svijetu, nakon seksa hehe. 😏
+                    </p>
+
+                    <p>
+                        <strong>
+                            Nagrada: jedan wild trenutak s Brunom! 💋
+                        </strong>
+                    </p>
+
+                    <p>
+                        <strong>Mjesto ostvarivanja:</strong><br>
+                        Žičara, visoko iznad
+                        snježnih staza. ❄️
+                    </p>
+
+                   
+                    
+
+                </div>
+
+                
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- PROVJERA ODGOVORA -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "blowjob" ||
+                tekst === "oralniseks" ||
+                tekst === "oralni" ||
+                tekst === "pusenje"
+            ) {
+
+                poruka.textContent =
+                    "Pogodio si! Izgleda da se jako dobro poznaješ! 😏❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Razmisli što ti je najdraže kad smo sami. 🤭";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
