@@ -1,61 +1,49 @@
 
 <!DOCTYPE html>
 <html lang="hr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>24. prosinca – Posljednji prozorčić</title>
+    <title>24. prosinca – Za tebe, ljubavi</title>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .zavrsna-poruka {
-            margin: 25px 0;
-            padding: 25px 20px;
-            border: 2px solid #d4af37;
-            border-radius: 16px;
-            background: rgba(255,255,255,0.07);
-            text-align: center;
-        }
-
-        .zavrsna-poruka h2 {
-            color: #f5d77b;
-        }
-
-        .otvori-gumb {
+        .pismo-gumb {
             display: block;
-            margin: 25px auto;
-            padding: 15px 25px;
-            border: 2px solid #d4af37;
-            border-radius: 25px;
+            margin: 30px auto;
+            padding: 16px 27px;
+            max-width: 290px;
+            border: 2px solid #e8c978;
+            border-radius: 30px;
             background: #a92335;
             color: white;
-            font-size: 1.05rem;
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.08rem;
             font-weight: bold;
-            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
         }
 
-        .otvori-gumb:hover {
-            background: #c93749;
+        .pismo-gumb:hover {
+            transform: scale(1.04);
         }
 
-        [hidden] {
-            display: none !important;
+        .zavrsni-tekst {
+            margin-top: 25px;
+            font-style: italic;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- PAHULJICE -->
     <div class="falling-snow">
         <span>❄</span><span>❅</span><span>❆</span>
         <span>❄</span><span>❅</span><span>❆</span>
@@ -68,12 +56,11 @@
     </div>
 
     <main class="day-page">
-
         <div class="day-card">
 
             <p class="day-label">24. prosinca 🎄</p>
 
-            <h1>Posljednji prozorčić ❤️</h1>
+            <h1>Za tebe, ljubavi ❤️</h1>
 
             <p>Ho, ho, ho! 🎅</p>
 
@@ -81,148 +68,62 @@
 
             <p>
                 I tako smo stigli do
-                posljednjeg dana
+                posljednjeg prozorčića
                 našeg božićnog kalendara.
             </p>
 
             <p>
                 Iza nas su 24 dana
-                malih iznenađenja,
-                smiješnih uspomena,
-                zagonetki i poklona.
+                malih uspomena,
+                zagonetki, smijeha
+                i iznenađenja.
             </p>
 
             <p>
-                Neki su te nasmijali,
-                neki podsjetili
-                na naše zajedničke avanture,
-                a neki su bili
-                samo naše male tajne. 
+                Svaki poklon imao je
+                svoju priču.
+                Svaki je skrivao
+                mali dio nas.
             </p>
 
             <p>
-                Ali svaki od njih
-                imao je nešto zajedničko.
+                Ali za posljednji dan
+                nisam ti pripremila
+                još jednu zagonetku.
             </p>
 
             <p>
-                Svaki sam napravila
-                misleći na tebe. 
+                Danas ne moraš ništa
+                pogađati ni tražiti.
             </p>
 
             <div class="riddle">
-
                 <p>
-                    Danas nema zagonetke.
+                    Samo želim da odvojiš
+                    nekoliko minuta,
+                    udobno se smjestiš
+                    i pročitaš nešto
+                    što sam napisala
+                    samo za tebe. ❤️
                 </p>
-
-                <p>
-                    Nema točnog ni
-                    pogrešnog odgovora.
-                </p>
-
-                <p>
-                    Nema natjecanja
-                    ni traženja skrivenih tragova.
-                </p>
-
-                <p>
-                    Samo još nešto
-                    što ti želim reći.
-                </p>
-
             </div>
 
-            <h2>🎁 Spreman za posljednji poklon?</h2>
+            <h2>💌 Moje posljednje iznenađenje</h2>
 
-            <button
-                type="button"
-                class="otvori-gumb"
-                id="otvori-gumb"
-                onclick="otvoriPoklon()"
-            >
-                Otvori posljednje iznenađenje ❤️
-            </button>
+            <a href="pismo.html" class="pismo-gumb">
+                Otvori moje pismo ❤️
+            </a>
 
-            <div id="nagrada" class="reward-box" hidden>
-
-                <div class="zavrsna-poruka">
-
-                    <h2>💌 Za mog Roka</h2>
-
-                    <p>
-                        Za posljednji dan
-                        nisam ti htjela
-                        pokloniti još jednu stvar.
-                    </p>
-
-                    <p>
-                        Htjela sam ti pokloniti
-                        nešto što sam sama napisala,
-                        od srca, samo za tebe.
-                    </p>
-
-                    <p>
-                        Jer neke stvari
-                        koje osjećam
-                        ne stanu u zagonetku,
-                        kupon ili mali poklon.
-                    </p>
-
-                    <p>
-                        Zato te danas čeka
-                        jedno posebno pismo. 💌
-                    </p>
-
-                    <p>
-                        <strong>
-                            Dođi do mene
-                            po svoj posljednji
-                            božićni poklon. 
-                        </strong>
-                    </p>
-
-                </div>
-
-                <p class="love-note">
-                    Kalendar je završio,
-                    ali naše najljepše
-                    uspomene tek nas čekaju.
-                    <br><br>
-                    Sretan Božić, ljubavi moja! 🎄❤️
-                    <br><br>
-                    Volim te!
-                    <br>
-                    Tvoja Bruna ❤️
-                </p>
-
-            </div>
+            <p class="zavrsni-tekst">
+                Sretan Božić, ljubavi moja! 🎄
+            </p>
 
             <a href="index.html" class="return-link">
-                ← Povratak na naš kalendar
+                ← Povratak na kalendar
             </a>
 
         </div>
-
     </main>
-
-    <script>
-        function otvoriPoklon() {
-            const nagrada =
-                document.getElementById("nagrada");
-
-            const gumb =
-                document.getElementById("otvori-gumb");
-
-            nagrada.hidden = false;
-            gumb.hidden = true;
-
-            nagrada.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-        }
-    </script>
 
 </body>
 </html>
