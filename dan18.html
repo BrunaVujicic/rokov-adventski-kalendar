@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>18. prosinca – Želja po tvojoj mjeri</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .vip-kupon {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .vip-kupon h2 {
+            color: #f5d77b;
+        }
+
+        .pecat {
+            display: inline-block;
+            margin: 15px auto;
+            padding: 10px 18px;
+            border: 3px solid #f5d77b;
+            border-radius: 8px;
+            color: #f5d77b;
+            font-weight: bold;
+            transform: rotate(-5deg);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">18. prosinca ❄️</p>
+
+            <h1>Želja po tvojoj mjeri 😏</h1>
+
+            <p>Ho, ho, ho! 🎅❤️</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Danas je Brunina božićna komisija
+                odlučila biti posebno velikodušna.
+            </p>
+
+            <p>
+                Naime, postoji jedna zajednička
+                aktivnost koju ti voliš toliko
+                da bi je najradije stavio
+                na raspored svakoga dana. 
+            </p>
+
+            <p>
+                Danas te čeka mali izazov,
+                a zatim i jedna posebna povlastica.
+            </p>
+
+            <h2>🔐 Današnja zagonetka</h2>
+
+            <div class="riddle">
+                <p>
+                    Ne treba nam karta ni rezervacija,<br>
+                    a ipak nam je najdraža destinacija.
+                </p>
+
+                <p>
+                    Nema bodova ni pobjednika,<br>
+                    ali osmijeh se pojavi svaki put iznova.
+                </p>
+
+                <p>
+                    Oboje to volimo i nikad nam dosta,
+a svaki put nas čeka nova doza strasti i slasti. 
+                </p>
+
+                <p>
+                    Kad ostanemo sami, sve drugo nestaje,
+a želja koju dijelimo nikada ne prestaje. 
+                </p>
+            </div>
+
+            <h2> Koja je tvoja najdraža aktivnost sa mnom?</h2>
+
+            <form id="answer-form">
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENI KUPON -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI, LJUBAVI!</h2>
+
+                
+
+                <p>
+                    Budući da znam koliko
+                    uživaš u našim zajedničkim
+                    trenucima, danas dobivaš
+                    posebnu povlasticu.
+                </p>
+
+                <div class="vip-kupon">
+                    <h2>🎟️ VIP KUPON 🔞</h2>
+
+                    <div class="pecat">
+                        ODOBRENO ZA ROKA ❤️
+                    </div>
+
+                    <h3>VEČER PO TVOJIM ŽELJAMA 😏</h3>
+
+                    <p>
+                        Ovaj kupon vrijedi za
+                        jednu zajedničku intimnu večer
+                        u kojoj ti predlažeš
+                        što bismo mogli isprobati.
+                    </p>
+
+                    <p>
+                        <strong>Tvoja povlastica:</strong><br>
+                        Ti biraš svoje želje. 
+                    </p>
+
+                    <p>
+                        <strong>Moja povlastica:</strong><br>
+                        Ja biram na što pristajem. 
+                    </p>
+
+                    
+                </div>
+
+                <p>
+                    Neke su želje ipak
+                    najbolje kad ih
+                    ostvarujemo zajedno. 💋
+                </p>
+
+           
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "seks" ||
+                tekst === "sex" ||
+                tekst === "vodjenjeljubavi" ||
+                tekst === "vodenjeljubavi"
+            ) {
+                poruka.textContent =
+                    "Pogodio si! 😏❤️";
+
+                poruka.style.color = "#a9f0c4";
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } else {
+                poruka.textContent =
+                    "Nijeee! Razmisli što bi najradije radio sa mnom svaki dan. 🤭";
+
+                poruka.style.color = "#ffd1d1";
+            }
+        });
+    </script>
+
+</body>
+</html>

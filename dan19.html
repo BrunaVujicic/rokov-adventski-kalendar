@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>19. prosinca – Melodija koja me osvojila</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .poklon-kutija {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .poklon-kutija h2 {
+            color: #f5d77b;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">19. prosinca ❄️</p>
+
+            <h1>Melodija koja me osvojila ❤️</h1>
+
+            <p>Ho, ho, ho! 🎅</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Danas se vraćamo na sam početak
+                našeg upoznavanja.
+            </p>
+
+            <p>
+                Postoji jedna stvar kod tebe
+                koja mi se jako svidjela
+                gotovo odmah.
+            </p>
+
+            <p>
+                Nešto što i danas obožavam,
+                što bih mogla satima slušati
+                i što me svaki put
+                iznova razveseli. 
+            </p>
+
+            <p>
+                A budući da si ti toliko
+                puta uljepšao moje dane,
+                odlučila sam danas
+                uljepšati jedan mali dio
+                tvoje svakodnevice. 
+            </p>
+
+            <h2>🎶 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Još kad sam te tek upoznavala,<br>
+                    jedna me tvoja vještina očaravala.
+                </p>
+
+                <p>
+                    Šest ih je dovoljno
+                    da nastane čarolija,<br>
+                    a svaki tvoj dodir
+                    stvara novu melodiju.
+                </p>
+
+                <p>
+                    Dok tvoji prsti
+                    svoju priču pričaju,<br>
+                    moje uši samo
+                    još pjesama iščekuju. 
+                </p>
+
+                <p>
+                    Volim te slušati,
+                    to već dobro znaš,<br>
+                    a danas nešto posebno
+                    za tu ljubav dobivaš. 
+                </p>
+
+            </div>
+
+            <h2>🎵 Što je to što toliko volim slušati?</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI, LJUBAVI!</h2>
+
+                
+
+                <p>
+                    Još kad sam te tek upoznavala,
+                    jako mi se svidjelo što sviraš.
+                </p>
+
+                <p>
+                    I danas obožavam kad uzmeš
+                    gitaru i počneš svirati,
+                    makar to bila samo
+                    neka usputna melodija.
+                </p>
+
+                <p>
+                    Ne znam jesi li svjestan
+                    koliko volim te trenutke,
+                    ali nadam se da nikad
+                    nećeš prestati svirati. 🥹❤️
+                </p>
+
+                <div class="poklon-kutija">
+
+                    <h2>🎁 DANAŠNJI POKLON</h2>
+
+                    <h3>🎸 Novo mjesto za tvoju gitaru!</h3>
+
+                    <p>
+                        Budući da nešto što
+                        stvara tako lijepe melodije
+                        zaslužuje i lijepo mjesto,
+                        odlučila sam ti pokloniti
+                        zidni stalak za gitaru!
+                    </p>
+
+                    <p>
+                        Da napokon ima svoje mjesto,
+                        da ti je uvijek pri ruci
+                        i da je možeš uzeti
+                        kad god poželiš zasvirati. ❤️
+                    </p>
+
+                </div>
+
+                <p>
+                    A ja ću, naravno,
+                    i dalje biti tvoja
+                    najvjernija publika. 
+                </p>
+
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <!-- PROVJERA ODGOVORA -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "gitara" ||
+                tekst === "gitaru" ||
+                tekst === "sviranjegitare" ||
+                tekst === "svirasgitaru"
+            ) {
+
+                poruka.textContent =
+                    "Točnooo! 🎸❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Prisjeti se što toliko volim slušati kad smo zajedno. ❤️";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

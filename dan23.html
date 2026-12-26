@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>23. prosinca – Melodija našeg početka</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .poklon-kutija {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .poklon-kutija h2 {
+            color: #f5d77b;
+        }
+
+        .ploca {
+            font-size: 4rem;
+            margin: 15px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">23. prosinca ❄️</p>
+
+            <h1>Melodija našeg početka ❤️</h1>
+
+            <p>Ho, ho, ho! 🎅🎶</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Stigli smo gotovo do kraja
+                našeg božićnog kalendara.
+            </p>
+
+            <p>
+                Danas se želim vratiti
+                na sam početak naše priče.
+            </p>
+
+            <p>
+                Postoje pjesme koje slušamo
+                i nakon nekog vremena zaboravimo.
+            </p>
+
+            <p>
+                A postoje i one koje nas,
+                čim čujemo prve sekunde,
+                vrate u neki poseban trenutak. 
+            </p>
+
+            <p>
+                Jedna takva za mene
+                uvijek će biti povezana s tobom.
+            </p>
+
+            <h2>🎶 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Prije svih naših velikih putovanja,<br>
+                    prije toliko zajedničkih sjećanja,
+                </p>
+
+                <p>
+                    postojala je jedna melodija,<br>
+                    koja je postala dio
+                    naše male povijesti.
+                </p>
+
+                <p>
+                    Od svih pjesama
+                    koje smo čuli nas dvoje,<br>
+                    jedna će zauvijek
+                    imati posebno mjesto svoje.
+                </p>
+
+                <p>
+                    Kad je čujem, misli mi
+                    odmah tebi odlutaju,<br>
+                    i svi oni prvi trenuci
+                    ponovno mi se vraćaju. 
+                </p>
+
+            </div>
+
+            <h2>❤️ Koja je bila naša prva zajednička pjesma?</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši naziv pjesme..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor 
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENA NAGRADA -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI, LJUBAVI!</h2>
+
+                
+
+                <div class="poklon-kutija">
+
+                    <div class="ploca">💿</div>
+
+                    <h2>🎁 DANAŠNJE IZNENAĐENJE</h2>
+
+                    <h3>Naša vlastita gramofonska ploča! ❤️</h3>
+
+                    <p>
+                        Danas dobivaš posebnu ploču
+                        koju sam izradila
+                        s našim zajedničkim fotografijama.
+                    </p>
+
+                    <p>
+                        Na njoj su trenuci
+                        koje smo već proživjeli,
+                        uspomene koje smo stvorili
+                        i jedna ljubavna priča
+                        koja još uvijek traje.
+                    </p>
+
+                    <p>
+                        Zatraži poklon od Brune!
+                    </p>
+
+                </div>
+
+                
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        // OVDJE UPIŠI NAZIV VAŠE PRVE PJESME
+        const tocnaPjesma = "Marina";
+
+        function normaliziraj(tekst) {
+            return tekst
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+        }
+
+        forma.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const tekst = normaliziraj(odgovor.value);
+            const tocno = normaliziraj(tocnaPjesma);
+
+            if (
+                tocnaPjesma !== "UPISI NAZIV PJESME" &&
+                tekst === tocno
+            ) {
+                poruka.textContent =
+                    "Točnooo! Naša pjesma! 🎶❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+                poruka.textContent =
+                    "Nijeee! Vrati se mislima na naše prve trenutke. ❤️";
+
+                poruka.style.color = "#ffd1d1";
+            }
+        });
+    </script>
+
+</body>
+</html>

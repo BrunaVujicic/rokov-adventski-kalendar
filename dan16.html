@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>16. prosinca – Rat za pobjedu</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .kupon {
+            margin: 25px 0;
+            padding: 24px 18px;
+            border: 2px dashed #d4af37;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .kupon h2 {
+            color: #f5d77b;
+        }
+
+        .pecat {
+            display: inline-block;
+            margin: 15px auto;
+            padding: 10px 18px;
+            border: 3px solid #f5d77b;
+            border-radius: 8px;
+            color: #f5d77b;
+            font-weight: bold;
+            transform: rotate(-5deg);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAHULJICE -->
+    <div class="falling-snow">
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+        <span>❄</span><span>❅</span><span>❆</span>
+    </div>
+
+    <main class="day-page">
+        <div class="day-card">
+
+            <p class="day-label">16. prosinca ❄️</p>
+
+            <h1>Rat za pobjedu 🏆</h1>
+
+            <p>Ho, ho, ho! 🎅❤️</p>
+
+            <p>Dragi Roko,</p>
+
+            <p>
+                Danas se prisjećamo jedne stvari
+                koju oboje jako volimo.
+            </p>
+
+            <p>
+                Problem je samo što smo oboje
+                uvjereni da smo u njoj najbolji. 😂
+            </p>
+
+
+            <h2>🔐 Današnja zagonetka</h2>
+
+            <div class="riddle">
+
+                <p>
+                    Za početak nam ne treba
+                    velika pozornica,<br>
+                    dovoljna je jedna
+                    obična stolica.
+                </p>
+
+                <p>
+                    Nekad nas vodi sreća,
+                    nekad dobra strategija,<br>
+                    a poraz jednog od nas
+                    gotovo je tragedija. 😂
+                </p>
+
+                <p>
+                    Ponekad se bacaju,
+                    ponekad se izvlače,<br>
+                    a kad se približi kraj,
+                    napetost samo jače raste.
+                </p>
+
+                <p>
+                    I premda se oboje
+                    volimo najviše na svijetu,<br>
+                    za vrijeme ovog izazova
+                    nema milosti ni u jednom duelu! ❤️
+                </p>
+
+            </div>
+
+            <h2>🎲 Što oboje toliko obožavamo?</h2>
+
+            <form id="answer-form">
+
+                <input
+                    type="text"
+                    id="odgovor"
+                    placeholder="Upiši odgovor..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit">
+                    Provjeri odgovor ❤️
+                </button>
+
+            </form>
+
+            <p id="poruka" aria-live="polite"></p>
+
+            <!-- SKRIVENI KUPON -->
+            <div id="nagrada" class="reward-box" hidden>
+
+                <h2>🎉 POGODIO SI!</h2>
+
+                
+
+                <p>
+                    Obožavam što oboje volimo društvene igre i što nam nikad nije dosadno,
+                    iako nijedno od nas
+                    ne zna dostojanstveno prihvatiti poraz. 😂
+                </p>
+
+                <p>
+                    A budući da već znamo
+                    koliko smo oboje kompetitivni,
+                    vrijeme je za novi okršaj!
+                </p>
+
+                <div class="kupon">
+
+                    <h2>🎟️ SLUŽBENI KUPON</h2>
+
+                    <div class="pecat">
+                        ODOBRENO ZA ROKA 🏆
+                    </div>
+
+                    <h3>🎲 VEČER DRUŠTVENIH IGARA 🎲</h3>
+
+                    <p>
+                        Ovaj kupon vrijedi za
+                        jednu zajedničku večer
+                        društvenih igara!
+                    </p>
+
+                    <p>
+                        <strong>Izbor igre:</strong><br>
+                        Roko bira! 
+                    </p>
+
+                    <p>
+                        <strong>Protivnica:</strong><br>
+                        Bruna, naravno. 
+                    </p>
+
+                    <p>
+                        <strong>Pravila:</strong><br>
+                        Nema popuštanja.<br>
+                        Nema namjernog gubljenja.<br>
+                        Pobjednik ima pravo
+                        hvaliti se do sljedeće partije! 
+                    </p>
+
+                    <p>
+                        <strong>Nagrada pobjedniku:</strong><br>
+                        Titula najboljeg igrača
+                        u našoj vezi! 🏆
+                    </p>
+
+                </div>
+
+               
+
+            </div>
+
+            <a href="index.html" class="return-link">
+                ← Povratak na kalendar
+            </a>
+
+        </div>
+    </main>
+
+    <!-- PROVJERA ODGOVORA -->
+    <script>
+
+        const forma = document.getElementById("answer-form");
+        const odgovor = document.getElementById("odgovor");
+        const poruka = document.getElementById("poruka");
+        const nagrada = document.getElementById("nagrada");
+
+        forma.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const tekst = odgovor.value
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]/g, "");
+
+            if (
+                tekst === "drustveneigre" ||
+                tekst === "drustvenaigra" ||
+                tekst === "boardgames" ||
+                tekst === "boardgame"
+            ) {
+
+                poruka.textContent =
+                    "Točnooo! Vrijeme je za novi okršaj! 🎲❤️";
+
+                poruka.style.color = "#a9f0c4";
+
+                nagrada.hidden = false;
+                forma.style.display = "none";
+
+                nagrada.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            } else {
+
+                poruka.textContent =
+                    "Nijeee! Razmisli oko čega se najviše natječemo kod kuće. 😂";
+
+                poruka.style.color = "#ffd1d1";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
